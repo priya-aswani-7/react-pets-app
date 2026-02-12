@@ -1,22 +1,31 @@
-const PetList = (props) => {
-    const {pets, handleSelect, handleFormView} = props;
+// src/components/PetList/PetList.jsx
 
-    return <div>
-        <h1>Pet List</h1>
-        { pets.length === 0 ? 
-            <h2>No Pets Yet</h2>
-            : 
-            <ul>
-                {pets.map((pet) => 
-                <li key={pet._id} 
-                style={{ cursor: 'pointer', color: "#646CFF" }} 
-                onClick={() => handleSelect(pet)}>{pet.name}</li>)}
-            </ul>
-        }
-         <button onClick={handleFormView}>
-        {props.isFormOpen ? 'Close Form' : 'New Pet'}
+const PetList = (props) => {
+  return (
+    <div className="sidebar-container">
+      <h1>Pet List</h1>
+      <div className="list-container">
+        {!props.pets.length ? (
+          <h2>No Pets Yet!</h2>
+        ) : (
+          <ul>
+            {props.pets.map((pet) =>
+              <li
+                key={pet._id}
+                style={{ cursor: 'pointer', color: "#646CFF" }}
+                onClick={() => props.handleSelect(pet)}
+              >
+                {pet.name}
+              </li>
+            )}
+          </ul>
+        )}
+      </div>
+      <button onClick={props.handleFormView}>
+        New Pet
       </button>
     </div>
-}
+  );
+};
 
 export default PetList;

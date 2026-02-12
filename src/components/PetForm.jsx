@@ -1,32 +1,34 @@
-import { useState } from "react"
+// src/components/PetForm/PetForm.jsx
+
+import { useState } from "react";
 
 const PetForm = (props) => {
-    const {handleAddPet, selectedPet} = props
-    const initialState = {
-    name: "",
-    age: "",
-    breed: "",
-  }
-    const [formData, setFormData] = useState(
-    selectedPet ? selectedPet : initialState
-  )
+  const initialState = {
+    name: '',
+    age: '',
+    breed: ''
+  };
 
-    const handleChange = (event) => {
-        setFormData({...formData, [event.target.name]: event.target.value})
+  const [formData, setFormData] = useState(
+    props.selectedPet ? props.selectedPet : initialState
+  );
+
+  const handleChange = (evt) => {
+    setFormData({ ...formData, [evt.target.name]: evt.target.value });
+  };
+
+  const handleSubmit = (evt) => {
+    evt.preventDefault();
+    if (props.selectedPet) {
+      props.handleUpdatePet(formData, props.selectedPet._id);
+    } else {
+      props.handleAddPet(formData);
     }
+  };
 
-   const handleSubmit = (evt) => {
-     evt.preventDefault();
-     if (props.selectedPet) {
-       props.handleUpdatePet(formData, props.selectedPet._id);
-     } else {
-       props.handleAddPet(formData);
-     }
-   };
-
-
-    return <div>
-        <form>
+  return (
+    <div className="form-container">
+      <form onSubmit={handleSubmit}>
         <label htmlFor="name"> Name </label>
         <input
           id="name"
@@ -50,11 +52,12 @@ const PetForm = (props) => {
           value={formData.breed}
           onChange={handleChange}
         />
-         <button type="submit" onClick={(event) => handleSubmit(event)}>
+        <button type="submit">
           {props.selectedPet ? 'Update Pet' : 'Add New Pet'}
         </button>
-        </form>
+      </form>
     </div>
-}
+  );
+};
 
-export default PetForm
+export default PetForm;

@@ -1,26 +1,31 @@
+// src/components/PetDetail/PetDetail.jsx
+
 const PetDetail = (props) => {
-    const {selectedPet, handleFormView, handleDeletePet} = props
+  if (!props.selectedPet)
+    return (
+      <div className="details-container">
+        <h1>NO DETAILS</h1>
+      </div>
+    );
 
-    if(!selectedPet){
-        return <div>
-            <h1>No Details</h1>
-        </div>
-    }
+  return (
+    <div className="details-container">
+      <h1>{props.selectedPet.name}</h1>
+      <h2>Breed: {props.selectedPet.breed}</h2>
+      <h2>
+        Age: {props.selectedPet.age} year{props.selectedPet.age > 1 ? 's' : ''} old
+      </h2>
 
-    return <div>
-        <h1>{selectedPet.name}</h1>
-        <h2>Breed: {selectedPet.breed}</h2>
-        <h2>Age: {selectedPet.age}</h2>
-
-         <div>
-        <button onClick={() => handleFormView(selectedPet)}>
+      <div className="button-container">
+        <button onClick={() => props.handleFormView(props.selectedPet)}>
           Edit Pet
         </button>
-        <button onClick={() => handleDeletePet(selectedPet._id)}>
+        <button onClick={() => props.handleDeletePet(props.selectedPet._id)}>
           Delete Pet
         </button>
       </div>
     </div>
-}
+  );
+};
 
-export default PetDetail
+export default PetDetail;

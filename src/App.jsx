@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import * as petService from "./services/petService";
+import "./App.css";
 import PetList from "./components/PetList";
 import PetDetail from "./components/PetDetail";
 import PetForm from "./components/PetForm";
@@ -76,14 +77,16 @@ const App = () => {
     fetchPets();
   }, [])
 
-  return <div>
-    <PetList pets={pets} handleSelect={handleSelect} handleFormView={handleFormView}/>
-     {isFormOpen ? (
+  return (
+    <>
+      <PetList pets={pets} handleSelect={handleSelect} handleFormView={handleFormView}/>
+      {isFormOpen ? (
         <PetForm handleAddPet={handleAddPet} handleUpdatePet={handleUpdatePet} selectedPet={selectedPet}/>
       ) : (
         <PetDetail selectedPet={selectedPet} handleFormView={handleFormView} handleDeletePet={handleDeletePet} />
       )}
-  </div>
+    </>
+  )
 };
 
 export default App;
